@@ -1,4 +1,6 @@
 import { Injectable } from '@nestjs/common';
+import { CreateUserDto } from './dto/create-users.dto';
+import { UpdateUsersDto } from './dto/update-users.dto';
 
 export type Role = 'INTERN' | 'ENGINEER' | 'ADMIN';
 
@@ -30,24 +32,24 @@ export class UsersService {
     return this.users.find((user) => user.id === id);
   }
 
-  create(user: Omit<User, 'id'>): User | undefined {
+  create(createUserDto: CreateUserDto) {
     const maxId =
       this.users.length > 0 ? Math.max(...this.users.map((u) => u.id)) : 0;
 
     const newUser: User = {
       id: maxId + 1,
-      ...user,
+      ...createUserDto,
     };
 
     this.users.push(newUser);
     return newUser;
   }
 
-  update(id: number, updatedUser: Partial<Omit<User, 'id'>>): User | undefined {
+  update(id: number, UpdateUsersDto: UpdateUsersDto) {
     const user = this.findOne(id);
     if (!user) return undefined;
 
-    Object.assign(user, updatedUser);
+    Object.assign(user, UpdateUsersDto);
     return user;
   }
 
